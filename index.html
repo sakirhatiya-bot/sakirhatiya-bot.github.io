@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nimbus &amp; Pine Uploader</title>
+  <meta name="description" content="Nimbus &amp; Pine Uploader is a private tool that uploads the Nimbus &amp; Pine channel's own ambience videos to YouTube as private videos for the owner to review.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <img src="assets/logo.png" alt="Nimbus &amp; Pine logo" width="48" height="48">
+      <a class="name" href="./">Nimbus &amp; Pine Uploader</a>
+      <nav aria-label="Site">
+        <a href="./" aria-current="page">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Nimbus &amp; Pine Uploader</h1>
+      <p class="lead">A small, private publishing tool for the Nimbus &amp; Pine YouTube channel: rain, forests and warm light for sleep and study.</p>
+
+      <h2>What it is</h2>
+      <p>Nimbus &amp; Pine Uploader is the automation the channel owner uses to publish the channel's own ambience videos. It renders an original video (animated scenery and synthesised rain, fire and nature sounds), uploads it to the Nimbus &amp; Pine channel as a <strong>private</strong> video, and asks the owner to review it. A video becomes public or scheduled only after the owner watches it and approves it.</p>
+      <p>The tool is not a public service. It works with one YouTube channel, Nimbus &amp; Pine (<a href="https://www.youtube.com/@nimbusandpine">@nimbusandpine</a>), which belongs to the person who runs it. It does not offer sign-up, it does not ask other people to connect their accounts, and it has no users besides the channel owner.</p>
+
+      <h2>How it uses YouTube</h2>
+      <p>The uploader uses the <a href="https://developers.google.com/youtube/v3">YouTube Data API</a>, one of the YouTube API Services. The owner authorises it once through Google's own consent screen. With that permission it can:</p>
+      <ul>
+        <li>confirm which channel it is signed in to, and refuse to work with any channel other than Nimbus &amp; Pine;</li>
+        <li>upload a new video as private, with its title, description and tags;</li>
+        <li>set that video's custom thumbnail and, optionally, add it to one of the channel's playlists;</li>
+        <li>check the channel's recent uploads so the same day's video is never uploaded twice;</li>
+        <li>read a video's processing and privacy status, and change it to public or scheduled after the owner approves it.</li>
+      </ul>
+      <p>It does not read comments, subscriber lists, viewer information, analytics, messages or any other channel's data. The full detail is in the <a href="privacy.html">Privacy Policy</a>.</p>
+
+      <div class="card">
+        <strong>Safety rules built into the tool</strong>
+        <ul>
+          <li>Every upload is created as private. This is fixed in the code, not a setting.</li>
+          <li>At most one upload a day, and only to the locked Nimbus &amp; Pine channel.</li>
+          <li>Nothing is published or scheduled without the owner's explicit approval.</li>
+          <li>Access credentials are kept only in encrypted storage and are never shown in logs or on this site.</li>
+        </ul>
+      </div>
+
+      <h2>Policies</h2>
+      <ul>
+        <li><a href="privacy.html">Nimbus &amp; Pine Uploader Privacy Policy</a></li>
+        <li><a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. By using the YouTube features of this tool you agree to them.</li>
+        <li><a href="http://www.google.com/policies/privacy">Google Privacy Policy</a></li>
+      </ul>
+
+      <h2>Contact</h2>
+      <p>Questions or complaints about this tool: <a href="mailto:s43562226@gmail.com">s43562226@gmail.com</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      Nimbus &amp; Pine Uploader is an independent tool and is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
+      · <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </footer>
+</body>
+</html>

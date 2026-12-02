@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy · Nimbus &amp; Pine Uploader</title>
+  <meta name="description" content="How Nimbus &amp; Pine Uploader accesses, uses, stores, shares and protects data from the YouTube Data API.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <img src="assets/logo.png" alt="Nimbus &amp; Pine logo" width="48" height="48">
+      <a class="name" href="./">Nimbus &amp; Pine Uploader</a>
+      <nav aria-label="Site">
+        <a href="./">Home</a>
+        <a href="privacy.html" aria-current="page">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Nimbus &amp; Pine Uploader · Effective 2 December 2026 · Last updated 2 December 2026</p>
+
+      <p>This policy explains what information Nimbus &amp; Pine Uploader (“the uploader”, “this tool”) accesses through the YouTube Data API, why it needs it, where that information is kept, who can see it, how it is protected and how you can remove the tool's access.</p>
+
+      <div class="card">
+        <strong>In short</strong>
+        <ul>
+          <li>The uploader is a private tool run by the owner of the Nimbus &amp; Pine YouTube channel for that one channel. It has no other users.</li>
+          <li>It uses YouTube API Services to upload the channel's own videos as private and, after the owner approves, to make them public or schedule them.</li>
+          <li>It does not read comments, subscribers, viewers, analytics or messages, and it does not collect data about anyone who watches the channel.</li>
+          <li>It does not sell, rent or share data for advertising, and it does not use cookies, analytics or tracking.</li>
+        </ul>
+      </div>
+
+      <h2>1. YouTube API Services</h2>
+      <p>The uploader uses <strong>YouTube API Services</strong> (the YouTube Data API v3). By using the YouTube features of this tool you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of data is described in the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.</p>
+
+      <h2>2. Who uses the uploader</h2>
+      <p>The only person who authorises and operates the uploader is the owner of the Nimbus &amp; Pine channel (<a href="https://www.youtube.com/@nimbusandpine">@nimbusandpine</a>). The tool is locked to that channel's ID and stops with an error if it is ever signed in to a different channel. It does not let anyone else connect a Google or YouTube account.</p>
+
+      <h2>3. Permission requested</h2>
+      <p>The uploader asks Google for one OAuth scope:</p>
+      <p><code>https://www.googleapis.com/auth/youtube</code>: “Manage your YouTube account”.</p>
+      <p>This is the narrowest single YouTube scope that covers everything the tool does: uploading a video, setting its thumbnail, adding it to a playlist, reading the channel's recent uploads, and changing a video's privacy status or publish time after approval. The uploader uses the permission only for the actions listed in section 4.</p>
+
+      <h2>4. Data the uploader accesses and why</h2>
+      <table>
+        <thead>
+          <tr><th>YouTube API request</th><th>Data involved</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>channels.list</code> (own channel only)</td>
+            <td>Channel ID, channel name and handle, uploads playlist ID, “made for kids” setting, long-upload eligibility, video count</td>
+            <td>Confirm the tool is connected to Nimbus &amp; Pine and nowhere else, and that the channel can accept long uploads</td>
+          </tr>
+          <tr>
+            <td><code>videos.insert</code></td>
+            <td>The video file the tool created, with its title, description, tags, category, language and audience settings. The upload is always set to private.</td>
+            <td>Upload the day's video for review</td>
+          </tr>
+          <tr>
+            <td><code>thumbnails.set</code></td>
+            <td>The thumbnail image the tool created for that video</td>
+            <td>Set the video's custom thumbnail</td>
+          </tr>
+          <tr>
+            <td><code>playlistItems.insert</code> (optional)</td>
+            <td>The new video's ID and one playlist ID chosen by the owner</td>
+            <td>Add the video to the channel's playlist, if the owner turned this on</td>
+          </tr>
+          <tr>
+            <td><code>playlistItems.list</code> (own uploads only)</td>
+            <td>Titles, descriptions and video IDs of the channel's 15 most recent uploads</td>
+            <td>Check whether today's video already exists, so it is never uploaded twice</td>
+          </tr>
+          <tr>
+            <td><code>videos.list</code></td>
+            <td>Privacy status, scheduled publish time and processing status of a video the tool uploaded</td>
+            <td>Check that a video is still private and finished processing before acting on the owner's decision</td>
+          </tr>
+          <tr>
+            <td><code>videos.update</code> (status only)</td>
+            <td>Privacy status and publish time of a video the tool uploaded</td>
+            <td>Make the video public or schedule it, only after the owner replies to approve it</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><strong>What the uploader does not access:</strong> comments, subscribers or subscriber lists, viewers or their activity, YouTube Analytics or Reporting data, messages, watch or search history, other people's channels or videos, your Google account's email address, contacts, or any other Google service.</p>
+
+      <h2>5. How the data is used</h2>
+      <p>Data from the YouTube API is used only to upload, check and publish the channel's own videos as described above. It is not used for advertising, profiling, selling, training machine-learning models, or any purpose unrelated to running the channel. The uploader's use and transfer of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+
+      <h2>6. Where data is stored and for how long</h2>
+      <p>The uploader runs on GitHub Actions in a private GitHub repository that only the channel owner can access. Nothing is stored on a separate server or database.</p>
+      <table>
+        <thead>
+          <tr><th>What</th><th>Where</th><th>How long</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>OAuth client ID, client secret and refresh token</td>
+            <td>GitHub encrypted repository secrets. They are never written to files, commits, issues, logs or this website.</td>
+            <td>Until the owner deletes them or revokes access (section 8)</td>
+          </tr>
+          <tr>
+            <td>Short-lived access token</td>
+            <td>Memory of the temporary GitHub Actions machine during a run. It is never saved or printed.</td>
+            <td>Only during the run. Google's access tokens expire about an hour after they are issued.</td>
+          </tr>
+          <tr>
+            <td>Publishing history: date, scene name, video title, video ID, status (private, scheduled, public or rejected) and timestamps</td>
+            <td>A data file in the private repository</td>
+            <td>Kept while the tool is in use, so scenes are not repeated and the same day is never uploaded twice. Deleted within 30 days of access being revoked, or sooner on request.</td>
+          </tr>
+          <tr>
+            <td>Review messages: video title, link, length and thumbnail result</td>
+            <td>Issues in the private repository, visible only to the owner</td>
+            <td>Until the owner deletes them</td>
+          </tr>
+          <tr>
+            <td>Run logs: channel name and ID, video IDs and status messages. Secrets and tokens are blocked from logs.</td>
+            <td>GitHub Actions logs in the private repository</td>
+            <td>Under the repository's log retention setting (GitHub's default is 90 days)</td>
+          </tr>
+          <tr>
+            <td>Video, audio and thumbnail files being built</td>
+            <td>The temporary GitHub Actions machine</td>
+            <td>Discarded automatically when the run ends. Media files are never committed to the repository. A manual test (“dry run”) keeps its short preview for 1 day; test previews are never uploaded to YouTube.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>The tool checks that its access is still valid at the start of every run. If Google refuses the stored credentials, the run stops and nothing more is read or changed.</p>
+
+      <h2>7. Sharing</h2>
+      <p>Data is not sold, rented, or shared with advertisers, data brokers or any other third party. It passes only between these services, which the tool needs in order to work:</p>
+      <ul>
+        <li><strong>Google / YouTube</strong> receives the uploads and API requests described in section 4.</li>
+        <li><strong>GitHub</strong> runs the automation and stores the private repository, its encrypted secrets, issues and logs (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>).</li>
+      </ul>
+      <p>Data may be disclosed if the law requires it.</p>
+
+      <h2>8. Revoking access and deleting data</h2>
+      <p>You can remove the uploader's access to your YouTube account at any time from the <a href="https://security.google.com/settings/security/permissions">Google security settings page</a> (Google Account → Security → Third-party apps &amp; services). After access is revoked the uploader can no longer reach the account. The owner then deletes the stored credentials and the related publishing history, review messages and logs within 30 days.</p>
+      <p>You can also ask for data to be deleted using the contact details below. Requests are completed as soon as possible and within 7 days.</p>
+      <p>Videos already published on YouTube stay on YouTube and are managed in YouTube Studio, under the YouTube Terms of Service.</p>
+
+      <h2>9. How data is protected</h2>
+      <ul>
+        <li>All connections to Google and GitHub use HTTPS (TLS).</li>
+        <li>Credentials are stored only as GitHub encrypted secrets. Repository rules block credential files from being committed, and the tool removes any token-like text from the error messages it prints.</li>
+        <li>The repository is private and the owner's GitHub account is protected by its own sign-in security.</li>
+        <li>The tool asks for one scope, is locked to one channel ID, and always uploads as private. Publishing needs the owner's manual approval.</li>
+        <li>Each run uses a fresh temporary machine that is discarded afterwards.</li>
+      </ul>
+      <p>No system is perfectly secure, but these measures limit what is stored and who can reach it.</p>
+
+      <h2>10. This website</h2>
+      <p>This website is a static page hosted on GitHub Pages. It uses no cookies, analytics, advertising, tracking pixels, forms or third-party scripts, and it stores nothing on your device. GitHub, as the host, may log technical information such as IP addresses for security, as described in the GitHub Privacy Statement linked above.</p>
+
+      <h2>11. Children</h2>
+      <p>The uploader is not directed at children and does not knowingly collect information from anyone. The Nimbus &amp; Pine channel is set as not made for kids, and the tool refuses to upload if that setting changes.</p>
+
+      <h2>12. Changes to this policy</h2>
+      <p>If the uploader starts accessing different data or using it differently, this policy will be updated before that change takes effect, and the “Last updated” date above will change.</p>
+
+      <h2>13. Contact</h2>
+      <p>Questions, complaints or deletion requests: <a href="mailto:s43562226@gmail.com">s43562226@gmail.com</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      Nimbus &amp; Pine Uploader is an independent tool and is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
+      · <a href="./">Home</a>
+    </div>
+  </footer>
+</body>
+</html>
